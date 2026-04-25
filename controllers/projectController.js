@@ -49,3 +49,24 @@ const modifierProjet = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// Supprimer un projet
+const supprimerProjet = async (req, res) => {
+  try {
+    const project = await Project.findByIdAndDelete(req.params.id);
+    if (!project) {
+      return res.status(404).json({ message: 'Projet non trouvé' });
+    }
+    res.status(200).json({ message: 'Projet supprimé avec succès' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = {
+  ajouterProjet,
+  obtenirProjets,
+  obtenirProjet,
+  modifierProjet,
+  supprimerProjet
+};
