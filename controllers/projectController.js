@@ -19,3 +19,16 @@ const obtenirProjets = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// Retourner un projet par ID
+const obtenirProjet = async (req, res) => {
+  try {
+    const project = await Project.findById(req.params.id);
+    if (!project) {
+      return res.status(404).json({ message: 'Projet non trouvé' });
+    }
+    res.status(200).json(project);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
