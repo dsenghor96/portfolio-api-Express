@@ -1,8 +1,10 @@
 const express = require('express')
 const dotenv = require('dotenv')
+const connectDB = require('./config/connectdb');
 
 dotenv.config()
 const app = express()
+connectDB();
 
 app.use(express.json())
 app.get('/', (req, res) => {
