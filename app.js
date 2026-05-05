@@ -8,6 +8,7 @@ const app = express()
 connectDB();
 
 app.use(express.json())
+app.use('/uploads', express.static('uploads'));
 app.get('/', (req, res) => {
   res.json({ message: 'API Portfolio opérationnelle ✅' });
 });

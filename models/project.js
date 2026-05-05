@@ -18,6 +18,10 @@ const projectSchema = new mongoose.Schema(
     lien: {
       type: String,
       trim: true
+    },
+    image: {
+      type: String,
+      default: null
     }
   },
   {
@@ -26,5 +30,4 @@ const projectSchema = new mongoose.Schema(
 );
 
 const Project = mongoose.model('Project', projectSchema);
-
 module.exports = Project;

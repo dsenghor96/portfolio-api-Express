@@ -3,7 +3,8 @@ const Project = require('../models/project');
 // Ajouter un projet
 const ajouterProjet = async (req, res) => {
   try {
-    const project = await Project.create(req.body);
+    const image = req.file ? req.file.filename : null;
+    const project = await Project.create({ ...req.body, image });
     res.status(201).json(project);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -36,9 +37,11 @@ const obtenirProjet = async (req, res) => {
 // Modifier un projet
 const modifierProjet = async (req, res) => {
   try {
+    const update = { ...req.body };
+    if (req.file) update.image = req.file.filename;
     const project = await Project.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      update,
       { new: true }
     );
     if (!project) {
